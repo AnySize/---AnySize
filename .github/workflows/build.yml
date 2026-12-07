@@ -1,0 +1,28 @@
+name: Build Plugin
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Download Paper API
+        run: |
+          curl -L -o paper.jar https://api.papermc.io/v2/projects/paper/versions/1.21.1/builds/133/downloads/paper-1.21.1-133.jar
+
+      - name: Compile
+        run: |
+          mkdir build
+          javac -encoding UTF-8 -cp paper.jar -d build UniversalSizePlugin.java
+          cp plugin.yml build/
+          jar cf UniversalSizePlugin.jar -C build .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UniversalSizePlugin
+          path: UniversalSizePlugin.jar
