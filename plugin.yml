@@ -1,0 +1,4 @@
+name: UniversalSizePlugin
+version: 1.0
+main: me.example.universalsize.UniversalSizePlugin
+api-version: 1.21
